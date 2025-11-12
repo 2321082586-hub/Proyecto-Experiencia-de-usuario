@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon Style - Interfaz Mejorada</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ===== VARIABLES Y RESET ===== */
+    :root {
+      --primary: #ff9900;
+      --primary-dark: #e68900;
+      --secondary: #232f3e;
+      --light-bg: #f8f9fa;
+      --dark-text: #131921;
+      --light-text: #ffffff;
+      --gray-text: #565959;
+      --border-color: #dddddd;
+      --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      --hover-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--light-bg);
+      color: var(--dark-text);
+      line-height: 1.6;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background-color: var(--secondary);
+      color: var(--light-text);
+      padding: 12px 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: var(--light-text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .search-container {
+      display: flex;
+      flex: 1;
+      max-width: 700px;
+      margin: 0 20px;
+    }
+
+    .search-container select {
+      background-color: #f3f3f3;
+      border: none;
+      border-radius: 5px 0 0 5px;
+      padding: 10px;
+      font-size: 14px;
+      border-right: 1px solid var(--border-color);
+      cursor: pointer;
+    }
+
+    .search-container input {
+      flex: 1;
+      padding: 10px 15px;
+      border: none;
+      font-size: 16px;
+    }
+
+    .search-container button {
+      background-color: var(--primary);
+      border: none;
+      border-radius: 0 5px 5px 0;
+      padding: 10px 15px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .search-container button:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: var(--transition);
+      padding: 5px 10px;
+      border-radius: 3px;
+    }
+
+    .nav-item:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-item .line1 {
+      font-size: 12px;
+      color: #cccccc;
+    }
+
+    .nav-item .line2 {
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .cart {
+      position: relative;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background-color: var(--primary);
+      color: var(--light-text);
+      font-size: 12px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    .main-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #232f3e 0%, #37475a 100%);
+      border-radius: 10px;
+      padding: 40px;
+      margin-bottom: 30px;
+      color: var(--light-text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--card-shadow);
+    }
+
+    .hero-content {
+      max-width: 60%;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      opacity: 0.9;
+    }
+
+    .hero-image {
+      max-width: 35%;
+    }
+
+    .hero-image img {
+      width: 100%;
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    /* ===== PRODUCT GRID ===== */
+    .section-title {
+      font-size: 1.8rem;
+      margin: 30px 0 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--primary);
+      display: inline-block;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+
+    .product-card {
+      background-color: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--hover-shadow);
+    }
+
+    .product-image {
+      height: 200px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #f5f5f5;
+    }
+
+    .product-image img {
+      max-width: 80%;
+      max-height: 80%;
+      transition: var(--transition);
+    }
+
+    .product-card:hover .product-image img {
+      transform: scale(1.05);
+    }
+
+    .product-info {
+      padding: 15px;
+    }
+
+    .product-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+      height: 40px;
+      overflow: hidden;
+    }
+
+    .product-rating {
+      color: var(--primary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .product-price {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: var(--dark-text);
+      margin-bottom: 12px;
+    }
+
+    .product-price .old-price {
+      font-size: 1rem;
+      color: var(--gray-text);
+      text-decoration: line-through;
+      margin-left: 8px;
+    }
+
+    .product-badges {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .badge {
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: bold;
+      color: white;
+    }
+
+    .badge-primary {
+      background-color: var(--primary);
+    }
+
+    .badge-secondary {
+      background-color: var(--secondary);
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      user-select: none;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      box-shadow: 0 4px 12px rgba(255, 153, 0, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, var(--primary-dark), #cc7a00);
+      box-shadow: 0 6px 16px rgba(255, 153, 0, 0.4);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--secondary);
+      border: 2px solid var(--secondary);
+    }
+
+    .btn-secondary:hover {
+      background: var(--secondary);
+      color: white;
+    }
+
+    .btn-add-cart {
+      width: 100%;
+      margin-top: 10px;
+      background: linear-gradient(135deg, #ffd814, #f7ca00);
+      color: var(--dark-text);
+      font-weight: 600;
+    }
+
+    .btn-add-cart:hover {
+      background: linear-gradient(135deg, #f7ca00, #e6b800);
+    }
+
+    .btn-buy-now {
+      width: 100%;
+      margin-top: 8px;
+      background: linear-gradient(135deg, #ffa41c, #fa8900);
+      color: white;
+    }
+
+    .btn-buy-now:hover {
+      background: linear-gradient(135deg, #fa8900, #e67a00);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background-color: var(--secondary);
+      color: var(--light-text);
+      padding: 40px 0 20px;
+    }
+
+    .footer-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .footer-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    .footer-column h3 {
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+      color: var(--primary);
+    }
+
+    .footer-column ul {
+      list-style: none;
+    }
+
+    .footer-column ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-column ul li a {
+      color: #dddddd;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .footer-column ul li a:hover {
+      color: white;
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #37475a;
+      padding-top: 20px;
+      text-align: center;
+      color: #aaaaaa;
+      font-size: 0.9rem;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .hero-content, .hero-image {
+        max-width: 100%;
+      }
+      
+      .hero-image {
+        margin-top: 20px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-container {
+        flex-wrap: wrap;
+      }
+      
+      .search-container {
+        order: 3;
+        margin: 15px 0 0;
+        max-width: 100%;
+      }
+      
+      .nav-links {
+        gap: 10px;
+      }
+      
+      .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      }
+    }
+
+    @media (max-width: 480px) {
+      .products-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      
+      .nav-item .line1, .nav-item .line2 {
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="header-container">
+      <a href="#" class="logo">
+        <i class="fab fa-amazon"></i> Ama<span>zon</span>
+      </a>
+      
+      <div class="search-container">
+        <select>
+          <option>Todos</option>
+          <option>Electrónicos</option>
+          <option>Libros</option>
+          <option>Hogar</option>
+          <option>Deportes</option>
+        </select>
+        <input type="text" placeholder="Buscar productos...">
+        <button><i class="fas fa-search"></i></button>
+      </div>
+      
+      <div class="nav-links">
+        <div class="nav-item">
+          <span class="line1">Hola, Identifícate</span>
+          <span class="line2">Cuenta y Listas</span>
+        </div>
+        <div class="nav-item">
+          <span class="line1">Devoluciones</span>
+          <span class="line2">y Pedidos</span>
+        </div>
+        <div class="nav-item cart">
+          <span class="line1">Carrito</span>
+          <span class="line2"><i class="fas fa-shopping-cart"></i></span>
+          <span class="cart-count">3</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-container">
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Ofertas de Verano</h1>
+        <p>Hasta 50% de descuento en electrónicos, moda y más. Envío gratis en pedidos superiores a $49.</p>
+        <button class="btn btn-primary">Ver Ofertas <i class="fas fa-arrow-right"></i></button>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1607082350899-7e105aa886ae?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Ofertas de verano">
+      </div>
+    </section>
+
+    <!-- PRODUCTS SECTION -->
+    <h2 class="section-title">Productos Destacados</h2>
+    
+    <div class="products-grid">
+      <!-- Product 1 -->
+      <div class="product-card">
+        <div class="product-badges">
+          <span class="badge badge-primary">20% OFF</span>
+          <span class="badge badge-secondary">Nuevo</span>
+        </div>
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Auriculares">
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">Auriculares Inalámbricos con Cancelación de Ruido</h3>
+          <div class="product-rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star-half-alt"></i>
+            <span>4.5 (2,341)</span>
+          </div>
+          <div class="product-price">
+            $129.99 <span class="old-price">$159.99</span>
+          </div>
+          <button class="btn btn-add-cart">Añadir al Carrito</button>
+          <button class="btn btn-buy-now">Comprar Ahora</button>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card">
+        <div class="product-badges">
+          <span class="badge badge-primary">Envío gratis</span>
+        </div>
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Smartwatch">
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">Smartwatch con Monitor de Actividad y Sueño</h3>
+          <div class="product-rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="far fa-star"></i>
+            <span>4.0 (1,587)</span>
+          </div>
+          <div class="product-price">
+            $199.99
+          </div>
+          <button class="btn btn-add-cart">Añadir al Carrito</button>
+          <button class="btn btn-buy-now">Comprar Ahora</button>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card">
+        <div class="product-badges">
+          <span class="badge badge-primary">15% OFF</span>
+        </div>
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Cámara">
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">Cámara DSLR Profesional con Lente 18-55mm</h3>
+          <div class="product-rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <span>5.0 (892)</span>
+          </div>
+          <div class="product-price">
+            $599.99 <span class="old-price">$699.99</span>
+          </div>
+          <button class="btn btn-add-cart">Añadir al Carrito</button>
+          <button class="btn btn-buy-now">Comprar Ahora</button>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Zapatillas">
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">Zapatillas Deportivas Running Ultra Comfort</h3>
+          <div class="product-rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star-half-alt"></i>
+            <span>4.7 (3,421)</span>
+          </div>
+          <div class="product-price">
+            $79.99
+          </div>
+          <button class="btn btn-add-cart">Añadir al Carrito</button>
+          <button class="btn btn-buy-now">Comprar Ahora</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEALS SECTION -->
+    <h2 class="section-title">Ofertas Relámpago</h2>
+    
+    <div class="products-grid">
+      <!-- Deal 1 -->
+      <div class="product-card">
+        <div class="product-badges">
+          <span class="badge badge-primary">50% OFF</span>
+          <span class="badge badge-secondary">Oferta</span>
+        </div>
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1586953208448-b95a79798f07?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Tablet">
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">Tablet 10.1" 64GB Wi-Fi + Funda Incluida</h3>
+          <div class="product-rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="far fa-star"></i>
+            <span>4.0 (1,203)</span>
+          </div>
+          <div class="product-price">
+            $149.99 <span class="old-price">$299.99</span>
+          </div>
+          <button class="btn btn-add-cart">Añadir al Carrito</button>
+          <button class="btn btn-buy-now">Comprar Ahora</button>
+        </div>
+      </div>
+
+      <!-- Deal 2 -->
+      <div class="product-card">
+        <div class="product-badges">
+          <span class="badge badge-primary">30% OFF</span>
+        </div>
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Mochila">
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">Mochila Impermeable para Portátil 15.6"</h3>
+          <div class="product-rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <span>5.0 (756)</span>
+          </div>
+          <div class="product-price">
+            $34.99 <span class="old-price">$49.99</span>
+          </div>
+          <button class="btn btn-add-cart">Añadir al Carrito</button>
+          <button class="btn btn-buy-now">Comprar Ahora</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-links">
+        <div class="footer-column">
+          <h3>Conócenos</h3>
+          <ul>
+            <li><a href="#">Trabajar en Amazon</a></li>
+            <li><a href="#">Información corporativa</a></li>
+            <li><a href="#">Departamento de prensa</a></li>
+            <li><a href="#">Amazon Science</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h3>Gana dinero con nosotros</h3>
+          <ul>
+            <li><a href="#">Vender en Amazon</a></li>
+            <li><a href="#">Vender en Amazon Business</a></li>
+            <li><a href="#">Programa de afiliados</a></li>
+            <li><a href="#">Logística de Amazon</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h3>Métodos de pago</h3>
+          <ul>
+            <li><a href="#">Tarjetas de crédito y débito</a></li>
+            <li><a href="#">Tarjetas de regalo</a></li>
+            <li><a href="#">Meses sin intereses</a></li>
+            <li><a href="#">Amazon Cash</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h3>¿Necesitas ayuda?</h3>
+          <ul>
+            <li><a href="#">Amazon y COVID-19</a></li>
+            <li><a href="#">Devolver o reemplazar productos</a></li>
+            <li><a href="#">Gestionar contenido y dispositivos</a></li>
+            <li><a href="#">Ayuda</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2023 Amazon Style. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Funcionalidad básica para los botones
+    document.querySelectorAll('.btn-add-cart').forEach(button => {
+      button.addEventListener('click', function() {
+        const productTitle = this.closest('.product-card').querySelector('.product-title').textContent;
+        alert(`"${productTitle}" ha sido añadido al carrito`);
+        
+        // Actualizar contador del carrito
+        const cartCount = document.querySelector('.cart-count');
+        cartCount.textContent = parseInt(cartCount.textContent) + 1;
+      });
+    });
+
+    document.querySelectorAll('.btn-buy-now').forEach(button => {
+      button.addEventListener('click', function() {
+        const productTitle = this.closest('.product-card').querySelector('.product-title').textContent;
+        alert(`Redirigiendo a la página de compra de "${productTitle}"`);
+      });
+    });
+
+    // Funcionalidad de búsqueda
+    document.querySelector('.search-container button').addEventListener('click', function() {
+      const searchTerm = document.querySelector('.search-container input').value;
+      if (searchTerm.trim() !== '') {
+        alert(`Buscando: "${searchTerm}"`);
+      } else {
+        alert('Por favor, ingresa un término de búsqueda');
+      }
+    });
+
+    // Permitir búsqueda con Enter
+    document.querySelector('.search-container input').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        document.querySelector('.search-container button').click();
+      }
+    });
+  </script>
+</body>
+</html>
